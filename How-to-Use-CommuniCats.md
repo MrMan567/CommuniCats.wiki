@@ -65,7 +65,7 @@ The `send()` function writes data to the master file. It has 3 parameters:
 * `address`, which is only required when your Sender is a Wildcard.
 * and `masterFile`, which defaults to the `self.masterFile` but when a parameter is provided it sends to that file instead.
 
-When we run our code (Make sure the Sender comes BEFORE the `wait()` function call) it should output "Hello!" This because `mySender` writes `"Hello"` tied to the address `myAddress` to the master file, which our Receiver (Who has the address `myAddress` picks up and prints out.
+When we run our code (Make sure the Sender comes BEFORE the `wait()` function call) it should output "Hello!" This because `mySender` writes `"Hello"` tied to the address `myAddress` to the master file, which our Receiver (who has the address `myAddress`) picks up and prints out.
 
 ### What to do if an error occurs
 If something does not go correctly, the first step is to check your CSV file. Chances are, the file was written into wrong because of incorrect formatting. If the CSV looks messed up, recheck the formatting in "Creating the CSV file". If another error occurs even after you correct your CSV, create an issue.
@@ -128,11 +128,24 @@ B:
 
 `print(f"x = {myReceiver.wait()}")`
 
+This works because when B requires x, it sends True to A. A picks that up, and since the `wait()` is the parameter to an `if` statement, that activates the part that sends x to B.
+
+### Asnycio and CommuniCats
+
+If you are familiar with the `wait()` function, you may be aware of its main drawback: halting the program until `wait()` has finished waiting. There are two solutions to this:
+
+1. Use the `Receiver.data` attribute
+
+2. Run `wait()` asynchronously.
+
+Solution #1 works because `wait()` just returns a change in `Receiver.data`. So if you were to draw directly from `Receiver.data`, you would get the current data the Receiver stores. However, if you draw from `Receiver.data` too early or too late, you will get inaccurate data. Solution #2 uses the `asyncio` module. If you are not familiar, Asyncio is a module for Python that adds methods to run asynchronous functions. Using Asyncio, we can run the `wait()` function as a coroutine. This does not stop the main program, but you still are able to run `wait()`.
+
+
 ## Usage Manual
 This Usage Manual contains a list of all the functions and classes in CommuniCats and how to use them.
 
 ### Master File
-The Master File is a file that stores all of the offers. Receivers can read from only one master file, and Senders can send to any but have a defualt. You can have multiple master files for organization or security.
+The Master File is a file that stores all of the offers. Receivers can read from only one master file, and Senders can send to any but have a default. You can have multiple master files for organization or security.
 
 ### Offers
 Offers are anything that has an address tied to data inside of the master file. Receivers can read these, and Senders can create these.
