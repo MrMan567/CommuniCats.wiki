@@ -68,7 +68,7 @@ The `send()` function writes data to the master file. It has 3 parameters:
 When we run our code (Make sure the Sender comes BEFORE the `wait()` function call) it should output "Hello!" This because `mySender` writes `"Hello"` tied to the address `myAddress` to the master file, which our Receiver (who has the address `myAddress`) picks up and prints out.
 
 ### What to do if an error occurs
-If something does not go correctly, the first step is to check your CSV file. Chances are, the file was written into wrong because of incorrect formatting. If the CSV looks messed up, recheck the formatting in "Creating the CSV file". If another error occurs even after you correct your CSV, create a GitHub issue about it.
+If something does not go correctly, the first step is to check your CSV file. Chances are, the file was written into wrong because of incorrect formatting. If the CSV looks messed up, recheck the formatting in "Creating the CSV file". If another error occurs even after you correct your CSV, create a GitHub issue about it (Create a "Help wanted" issue. DO NOT mark it as a bug.).
 
 
 ### Offers and Requests
