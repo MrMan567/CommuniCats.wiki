@@ -145,7 +145,13 @@ Solution #1 works because `wait()` just returns a change in `Receiver.data`. So 
 This Usage Manual contains a list of all the functions and classes in CommuniCats and how to use them.
 
 ### Master File
-The Master File is a file that stores all of the offers. Receivers can read from only one master file, and Senders can send to any but have a default. You can have multiple master files for organization or security.
+The Master File is a file that stores all of the offers. Receivers can read from only one master file, and Senders can send to any but have a default. You can have multiple master files for organization or security. Master files follow this format:
+
+`address,data`
+
+` `
+
+Make sure it is a COMMA as the delimiter. Leave one line of whitespace below the `address,data` header, or else it will not work.
 
 ### Offers
 Offers are anything that has an address tied to data inside of the master file. Receivers can read these, and Senders can create these.
