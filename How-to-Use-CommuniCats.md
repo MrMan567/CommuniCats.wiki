@@ -130,7 +130,7 @@ B:
 
 This works because when B requires x, it sends True to A. A picks that up, and since the `wait()` is the parameter to an `if` statement, that activates the part that sends x to B.
 
-### Asnycio and CommuniCats
+### Asyncio and CommuniCats
 
 If you are familiar with the `wait()` function, you may be aware of its main drawback: halting the program until `wait()` has finished waiting. There are two solutions to this:
 
